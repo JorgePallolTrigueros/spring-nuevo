@@ -1,5 +1,8 @@
 package main;
 
+import com.pallol.novela.util.ConfiguracionLocal;
+import java.util.HashMap;
+import java.util.Map;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
@@ -9,8 +12,11 @@ import com.pallol.novela.entities.*;
 public class prueba {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		EntityManagerFactory managerFactory = Persistence.createEntityManagerFactory("construccionsivefaces");
+        Map<String, String> conexion = new HashMap<>();
+        conexion.put("javax.persistence.jdbc.url", ConfiguracionLocal.requerida("NOVELA_DB_URL"));
+        conexion.put("javax.persistence.jdbc.user", ConfiguracionLocal.requerida("NOVELA_DB_USER"));
+        conexion.put("javax.persistence.jdbc.password", ConfiguracionLocal.requerida("NOVELA_DB_PASSWORD"));
+        EntityManagerFactory managerFactory = Persistence.createEntityManagerFactory("construccionsivefaces", conexion);
 		EntityManager manager = managerFactory.createEntityManager();
 		
 		// Creamos nuevos objetos
