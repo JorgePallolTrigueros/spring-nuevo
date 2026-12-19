@@ -1,0 +1,14 @@
+/target/
+/preservacion-local/
+*.class
+*.war
+.env
+.env.*
+!.env.example
+*.local.properties
+.settings/
+.classpath
+.project
+/nbproject/private/
+/.idea/
+*.iml
